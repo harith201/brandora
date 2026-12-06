@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>براندورا | BRANDORA — وكالة إبداعية رقمية</title>
+<meta name="theme-color" content="#0c0c0b">
+<meta name="description" content="براندورا وكالة إبداعية رقمية في ليبيا: تصميم وهوية بصرية، مونتاج وإعلانات، تطوير مواقع وتطبيقات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230c0c0b%27/%3E%3Ctext x=%2750%27 y=%2770%27 font-size=%2762%27 text-anchor=%27middle%27 fill=%27%23efe7d6%27 font-family=%27sans-serif%27%3EB%3C/text%3E%3C/svg%3E">
+<style>
+/* 1) Tokens */
+:root{
+  --black:#0c0c0b; --ink:#1b1a18; --cream:#efe7d6; --cream-2:#e4dac4; --white:#fffdf8;
+  --muted:#8d8677; --line:rgba(239,231,214,.16); --line-dark:rgba(12,12,11,.16);
+  --display:"Reem Kufi","Segoe UI",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--black);color:var(--cream);font-family:var(--body);font-weight:300;line-height:1.9;font-size:17px;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25;margin:0}
+p{margin:0}
+
+/* 2) Header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(12,12,11,.88);backdrop-filter:blur(12px);border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:.08em;direction:ltr}
+nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;font-size:15px}
+nav a{opacity:.75;transition:opacity .3s}
+nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 28px;text-align:center;border:1px solid var(--cream);border-radius:999px;font-weight:500;font-size:15px;cursor:pointer;background:transparent;color:var(--cream);font-family:var(--body);transition:background .35s,color .35s}
+.btn:hover{background:var(--cream);color:var(--black)}
+.btn.fill{background:var(--cream);color:var(--black)}
+.btn.fill:hover{background:var(--white)}
+.burger{display:none;background:none;border:0;color:var(--cream);width:44px;height:44px;cursor:pointer;padding:0}
+.burger span{display:block;width:24px;height:1.5px;background:currentColor;margin:6px auto;transition:transform .35s var(--ease),opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* 3) Hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 70px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-start:-18vw;bottom:-30vw;width:60vw;height:60vw;border-radius:50%;border:1px solid var(--line);pointer-events:none}
+.mark{font-family:var(--display);font-size:clamp(76px,19vw,250px);line-height:1;letter-spacing:-.01em;margin-bottom:.12em}
+.mark-en{direction:ltr;text-align:right;font-family:var(--display);font-size:clamp(14px,2.2vw,22px);letter-spacing:.7em;color:var(--muted);margin-bottom:44px}
+.hero h1{font-size:clamp(24px,4vw,44px);max-width:20em;font-weight:500}
+.hero p.lead{max-width:34em;margin-top:22px;color:var(--cream-2);opacity:.8}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+/* one orchestrated entrance */
+.in{opacity:0;transform:translateY(26px);animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--i,0)*.12s + .1s)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* 4) Generic sections */
+section{padding:clamp(80px,12vw,150px) 0}
+.light{background:var(--cream);color:var(--black)}
+.light .muted{color:#6e6858}
+.kicker{color:var(--muted);font-size:14px;margin-bottom:18px}
+h2{font-size:clamp(30px,5vw,56px);max-width:16em}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.on{opacity:1;transform:none}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,110px);align-items:start}
+.about p+p{margin-top:18px}
+.vals{margin-top:36px;display:grid;gap:0;list-style:none;padding:0}
+.vals li{padding:16px 0;border-top:1px solid var(--line-dark);font-weight:500}
+.vals li:last-child{border-bottom:1px solid var(--line-dark)}
+
+/* Services: stacked rows, not cards */
+.svc{margin-top:64px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:.9fr 1.3fr 1fr;gap:30px;padding:44px 0;border-bottom:1px solid var(--line);transition:background .4s,padding .4s var(--ease)}
+.row:hover{background:rgba(239,231,214,.04);padding-inline:18px}
+.row .en{direction:ltr;text-align:right;color:var(--muted);font-size:13px;letter-spacing:.2em;margin-top:10px}
+.row h3{font-size:clamp(24px,3vw,34px)}
+.row p{color:var(--cream-2);opacity:.82}
+.row ul{list-style:none;margin:0;padding:0;font-size:15px;color:var(--cream-2)}
+.row li{padding:5px 0;padding-inline-start:20px;position:relative}
+.row li::before{content:"";position:absolute;inset-inline-start:0;top:.95em;width:8px;height:1px;background:var(--cream)}
+
+/* Process (a real sequence → numbered) */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;border-top:1px solid var(--line-dark)}
+.step{padding:30px 0 0;padding-inline-end:26px}
+.step b{font-family:var(--display);font-size:38px;font-weight:500;display:block;margin-bottom:12px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{font-size:15px;color:#4d493e}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,110px)}
+.ch{display:grid;gap:14px;margin-top:36px}
+.ch a{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border:1px solid var(--line);border-radius:18px;transition:background .35s,color .35s}
+.ch a:hover{background:var(--cream);color:var(--black)}
+.ch small{display:block;color:var(--muted);font-size:13px}
+.ch a:hover small{color:#5d5849}
+.ch strong{font-weight:500;direction:ltr;display:block;text-align:right}
+form{display:grid;gap:16px}
+label{font-size:14px;color:var(--cream-2)}
+input,select,textarea{width:100%;margin-top:6px;padding:14px 16px;background:transparent;border:1px solid var(--line);border-radius:14px;color:var(--cream);font:inherit;transition:border-color .3s}
+select option{color:#000}
+input:focus,select:focus,textarea:focus{border-color:var(--cream);outline:none}
+textarea{min-height:130px;resize:vertical}
+.note{font-size:13px;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:34px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* Services extras */
+.row p.for{margin-top:14px;font-size:14.5px;color:var(--muted);opacity:1}
+.row p.for b{color:var(--cream);font-weight:500;margin-inline-end:6px}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:15px;font-weight:500;border-bottom:1px solid transparent;transition:border-color .3s}
+.more:hover{border-color:var(--cream)}
+
+/* Portfolio */
+.note-demo{margin-top:18px;max-width:36em;color:var(--cream-2);opacity:.8}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{min-height:44px;padding:8px 22px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--cream);font:inherit;font-size:15px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.chip:hover{border-color:var(--cream)}
+.chip.on{background:var(--cream);color:var(--black);border-color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
+.work{background:var(--ink);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .5s var(--ease),border-color .4s,opacity .8s var(--ease)}
+.work:hover{transform:translateY(-6px);border-color:var(--cream)}
+.work[hidden]{display:none}
+.vis{height:240px;background:var(--cream-2);position:relative;display:grid;place-items:center;color:var(--black);overflow:hidden}
+.vis i,.vis b{display:block}
+.meta{padding:24px}
+.tag{display:inline-block;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 14px;color:var(--cream-2);margin-bottom:12px}
+.work h3{font-size:22px;margin-bottom:8px}
+.work p{font-size:15px;color:var(--cream-2);opacity:.8}
+.v-design i{width:112px;height:112px;border-radius:50%;background:var(--black)}
+.v-design b{position:absolute;font-family:var(--display);font-size:22px;letter-spacing:.14em;color:var(--cream);direction:ltr}
+.v-video i{width:72%;height:64%;background:var(--black);border-radius:14px}
+.v-video b{position:absolute;border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent var(--cream);margin-top:-14px}
+.v-video::before{content:"";position:absolute;bottom:34px;inset-inline-start:14%;height:4px;width:10%;border-radius:4px;background:var(--black);animation:prog 5s ease-in-out infinite alternate}
+.v-video::after{content:"";position:absolute;bottom:34px;inset-inline:14%;height:4px;border-radius:4px;background:rgba(12,12,11,.22)}
+@keyframes prog{to{width:60%}}
+.v-web i{width:78%;height:74%;background:var(--black);border-radius:12px}
+.v-web b{position:absolute;width:60%;height:46%;background:linear-gradient(var(--cream) 0 14px,transparent 14px 28px,rgba(239,231,214,.5) 28px 36px,transparent 36px 48px,rgba(239,231,214,.5) 48px 56px,transparent 56px 68px,rgba(239,231,214,.5) 68px 76px,transparent 76px) no-repeat}
+.v-app i{width:112px;height:206px;border-radius:26px;background:var(--black)}
+.v-app b{position:absolute;width:90px;height:156px;border-radius:14px;background:linear-gradient(var(--cream) 0 20px,transparent 20px 30px,rgba(239,231,214,.45) 30px 68px,transparent 68px 78px,rgba(239,231,214,.45) 78px 116px,transparent 116px) no-repeat}
+.work-cta{margin-top:44px;display:flex;justify-content:center}
+#contact{border-top:1px solid var(--line)}
+
+/* 5) Responsive */
+@media (max-width:900px){
+  .about,.contact{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:14px;padding:34px 0}
+  .row .en{text-align:start;margin:0}
+  .steps{grid-template-columns:1fr 1fr;row-gap:30px}
+}
+@media (max-width:760px){
+  .burger{display:block}
+  nav{position:fixed;inset:0;background:var(--black);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  nav.open{opacity:1;visibility:visible}
+  nav ul{flex-direction:column;align-items:center;gap:26px;font-size:24px;font-family:var(--display)}
+  .hdr .btn{display:none}
+  .burger{position:relative;z-index:30}
+  body{font-size:16px}
+}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .hdr.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,12,11,.97)}
+  .hdr .wrap{height:64px}
+  .logo{position:relative;z-index:30}
+  .hero{padding:96px 0 52px}
+  .mark-en{letter-spacing:.42em;margin-bottom:26px}
+  .hero .cta{flex-direction:column}
+  .hero .cta .btn{width:100%}
+  .grid{grid-template-columns:1fr}
+  .vis{height:210px}
+  .work-cta .btn,form .btn{width:100%}
+  section{padding:72px 0}
+  .svc{margin-top:40px}
+  .row:hover{padding-inline:0;background:none}
+  .work:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .in,.reveal{opacity:1;transform:none;animation:none;transition:none}
+}
+</style>
+</head>
+
+<!-- ============ MARKUP ============ -->
+<body>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="BRANDORA">BRANDORA</a>
+    <nav id="nav" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#process">طريقة العمل</a></li>
+        <li><a href="#portfolio">أعمالنا</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="btn">ابدأ مشروعك</a>
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="mark in" style="--i:0">براندورا</div>
+      <div class="mark-en in" style="--i:1">BRANDORA</div>
+      <h1 class="in" style="--i:2">نصنع هوية علامتك، ونوصل صوتها إلى جمهورك.</h1>
+      <p class="lead in" style="--i:3">وكالة إبداعية رقمية تخدم الشركات في ليبيا: تصميم، مونتاج وإعلانات، مواقع وتطبيقات، من فريق واحد وبمعايير واحدة.</p>
+      <div class="cta in" style="--i:4">
+        <a href="#" class="btn fill" data-wa data-msg="مرحبًا براندورا، أرغب في التواصل معكم بخصوص مشروع.">تواصل معنا</a>
+        <a href="#services" class="btn">استعرض الخدمات</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="light" id="about">
+    <div class="wrap about">
+      <div class="reveal">
+        <p class="kicker muted">من نحن</p>
+        <h2>وكالة تجمع الفكرة والتنفيذ في مكان واحد.</h2>
+      </div>
+      <div class="reveal">
+        <p>براندورا وكالة إبداعية رقمية تعمل مع الشركات والمشاريع في ليبيا. نبدأ من فهم نشاطك وجمهورك، ثم نبني لك هوية بصرية ومحتوى ومنصات رقمية تعمل معًا بشكل متناسق.</p>
+        <p>بدل التعامل مع عدة جهات منفصلة للتصميم والفيديو والبرمجة، تتعامل مع فريق واحد يفهم صورة علامتك كاملة.</p>
+        <ul class="vals">
+          <li>بساطة في التصميم ووضوح في الرسالة</li>
+          <li>تواصل مباشر وشفاف خلال المشروع</li>
+          <li>تسليم منظم وملفات جاهزة للاستخدام</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">خدماتنا</p>
+        <h2>أربع خدمات تغطي حضور علامتك الرقمي.</h2>
+      </div>
+      <div class="svc">
+        <article class="row reveal">
+          <div><h3>التصميم الجرافيكي والهوية البصرية</h3><div class="en">GRAPHIC DESIGN &amp; BRANDING</div></div>
+          <p>نصمم هوية تعبّر عن نشاطك وتبقى متسقة على كل مطبوعاتك ومنصاتك، من الشعار إلى أصغر تفصيل.</p><p class="for"><b>مناسب لـ</b>الشركات الجديدة، أو من يريد تجديد صورته.</p><a class="more" href="#" data-wa data-msg="مرحبًا براندورا، أرغب في الاستفسار عن خدمة التصميم والهوية البصرية.">اطلب هذه الخدمة</a>
+          <ul><li>تصميم الشعارات</li><li>دليل الهوية البصرية</li><li>مطبوعات وبطاقات وعبوات</li><li>تصاميم وسائل التواصل الاجتماعي</li></ul>
+        </article>
+        <article class="row reveal">
+          <div><h3>المونتاج والإعلانات المرئية</h3><div class="en">VIDEO EDITING &amp; ADS</div></div>
+          <p>نحوّل المادة المصورة إلى فيديوهات واضحة وجذابة، مصممة للإعلان وللنشر على المنصات المختلفة.</p><p class="for"><b>مناسب لـ</b>الحملات الإعلانية وعرض المنتجات والخدمات.</p><a class="more" href="#" data-wa data-msg="مرحبًا براندورا، أرغب في الاستفسار عن خدمة المونتاج والإعلانات.">اطلب هذه الخدمة</a>
+          <ul><li>مونتاج فيديوهات إعلانية</li><li>مقاطع قصيرة للمنصات الاجتماعية</li><li>موشن جرافيك</li><li>تصحيح الألوان والمؤثرات الصوتية</li></ul>
+        </article>
+        <article class="row reveal">
+          <div><h3>تطوير المواقع الإلكترونية</h3><div class="en">WEBSITE DEVELOPMENT</div></div>
+          <p>مواقع سريعة وسهلة الاستخدام تعمل بسلاسة على الهاتف والحاسوب، وتدعم اللغة العربية بالكامل.</p><p class="for"><b>مناسب لـ</b>من يحتاج حضورًا رسميًا على الإنترنت أو يريد البيع عبره.</p><a class="more" href="#" data-wa data-msg="مرحبًا براندورا، أرغب في الاستفسار عن تطوير موقع إلكتروني.">اطلب هذه الخدمة</a>
+          <ul><li>مواقع تعريفية للشركات</li><li>صفحات هبوط للحملات</li><li>متاجر إلكترونية</li><li>تصميم متجاوب بدعم RTL</li></ul>
+        </article>
+        <article class="row reveal">
+          <div><h3>تطوير التطبيقات</h3><div class="en">APP DEVELOPMENT</div></div>
+          <p>نبني تطبيقات للهاتف تخدم فكرة عملك، بواجهة بسيطة وتجربة استخدام واضحة.</p><p class="for"><b>مناسب لـ</b>المشاريع التي تحتاج خدمة أو طلبات أو حجوزات عبر الهاتف.</p><a class="more" href="#" data-wa data-msg="مرحبًا براندورا، أرغب في الاستفسار عن تطوير تطبيق.">اطلب هذه الخدمة</a>
+          <ul><li>تطبيقات أندرويد وiOS</li><li>تصميم واجهات وتجربة المستخدم</li><li>ربط التطبيق بلوحة تحكم</li><li>دعم ما بعد الإطلاق</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="light" id="process">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker muted">طريقة العمل</p>
+        <h2>مسار واضح من أول رسالة حتى التسليم.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><b>1</b><h3>نستمع</h3><p>نفهم نشاطك وهدفك وجمهورك.</p></div>
+        <div class="step reveal"><b>2</b><h3>نخطط</h3><p>نحدد الفكرة والنطاق والجدول الزمني.</p></div>
+        <div class="step reveal"><b>3</b><h3>ننفذ</h3><p>نصمم ونبني مع عرض المراحل عليك.</p></div>
+        <div class="step reveal"><b>4</b><h3>نسلّم</h3><p>نسلّم الملفات النهائية ونبقى للدعم.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio (demo projects) -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">أعمالنا</p>
+        <h2>نماذج تجريبية توضح أسلوبنا.</h2>
+        <p class="note-demo">المشاريع التالية تجريبية أعددناها لعرض طريقة عملنا، وهي ليست لعملاء حقيقيين. سنضيف أعمالنا الفعلية هنا عند نشرها.</p>
+      </div>
+      <div class="filters reveal" role="group" aria-label="تصفية الأعمال">
+        <button class="chip on" data-f="all">الكل</button>
+        <button class="chip" data-f="design">التصميم</button>
+        <button class="chip" data-f="video">المونتاج</button>
+        <button class="chip" data-f="web">المواقع</button>
+        <button class="chip" data-f="app">التطبيقات</button>
+      </div>
+      <div class="grid">
+        <article class="work reveal" data-c="design"><div class="vis v-design" aria-hidden="true"><i></i><b>DEMO</b></div><div class="meta"><span class="tag">مشروع تجريبي</span><h3>هوية بصرية لمقهى</h3><p>شعار وألوان وتطبيقات مطبوعة، لعلامة افتراضية.</p></div></article>
+        <article class="work reveal" data-c="video"><div class="vis v-video" aria-hidden="true"><i></i><b></b></div><div class="meta"><span class="tag">مشروع تجريبي</span><h3>إعلان قصير لمنتج</h3><p>مونتاج إعلان مدته ثلاثون ثانية بإيقاع سريع وموسيقى مناسبة.</p></div></article>
+        <article class="work reveal" data-c="web"><div class="vis v-web" aria-hidden="true"><i></i><b></b></div><div class="meta"><span class="tag">مشروع تجريبي</span><h3>موقع تعريفي لشركة</h3><p>موقع عربي متجاوب بصفحات للخدمات والتواصل، لشركة افتراضية.</p></div></article>
+        <article class="work reveal" data-c="app"><div class="vis v-app" aria-hidden="true"><i></i><b></b></div><div class="meta"><span class="tag">مشروع تجريبي</span><h3>تطبيق حجز مواعيد</h3><p>واجهة تطبيق بسيطة لحجز المواعيد، مصممة كنموذج تجريبي.</p></div></article>
+      </div>
+      <div class="work-cta reveal"><a class="btn" href="#" data-wa data-msg="مرحبًا براندورا، أرغب في تنفيذ مشروع مشابه لأحد نماذجكم.">اطلب مشروعًا مشابهًا</a></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="reveal">
+        <p class="kicker">تواصل معنا</p>
+        <h2>أخبرنا عن مشروعك.</h2>
+        <div class="ch">
+          <a id="waLink" href="#" target="_blank" rel="noopener"><span><small>واتساب</small><strong id="waText">+218 92 506 7625</strong></span><span aria-hidden="true">←</span></a>
+          <a id="igLink" href="#" target="_blank" rel="noopener"><span><small>إنستغرام</small><strong id="igText">@brandora700</strong></span><span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+      <form class="reveal" id="form">
+        <label>الاسم<input name="name" required autocomplete="name"></label>
+        <label>الخدمة المطلوبة
+          <select name="service">
+            <option>التصميم والهوية البصرية</option>
+            <option>المونتاج والإعلانات</option>
+            <option>تطوير موقع إلكتروني</option>
+            <option>تطوير تطبيق</option>
+            <option>أخرى</option>
+          </select>
+        </label>
+        <label>تفاصيل المشروع<textarea name="msg" required></textarea></label>
+        <button class="btn fill" type="submit">أرسل عبر واتساب</button>
+        <p class="note">يفتح الزر محادثة واتساب جاهزة برسالتك.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr"></span> براندورا. جميع الحقوق محفوظة.</span><span>ليبيا</span></div>
+</footer>
+
+<!-- ============ SCRIPT ============ -->
+<script>
+/* ---- Edit these two values (contact details) ---- */
+const CONFIG = {
+  whatsapp: "218925067625",                       // international format, digits only
+  whatsappDisplay: "+218 92 506 7625",
+  instagram: "https://instagram.com/brandora700", // full profile link
+  instagramDisplay: "@brandora700"
+};
+
+/* Contact links */
+const wa = document.getElementById("waLink"), ig = document.getElementById("igLink");
+const waUrl = msg => "https://wa.me/" + CONFIG.whatsapp + (msg ? "?text=" + encodeURIComponent(msg) : "");
+wa.href = waUrl();
+/* Every [data-wa] element opens WhatsApp with its own message */
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waUrl(a.dataset.msg || "مرحبًا براندورا"); a.target = "_blank"; a.rel = "noopener"; });
+
+/* Portfolio filter */
+const chips = document.querySelectorAll(".chip"), works = document.querySelectorAll(".work");
+chips.forEach(b => b.addEventListener("click", () => {
+  chips.forEach(x => x.classList.toggle("on", x === b));
+  works.forEach(w => { w.hidden = !(b.dataset.f === "all" || w.dataset.c === b.dataset.f); w.classList.add("on"); });
+}));
+document.getElementById("waText").textContent = CONFIG.whatsappDisplay;
+ig.href = CONFIG.instagram;
+document.getElementById("igText").textContent = CONFIG.instagramDisplay;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* Form → WhatsApp message */
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const text = "مرحبًا براندورا،\nالاسم: " + f.get("name") + "\nالخدمة: " + f.get("service") + "\nالتفاصيل: " + f.get("msg");
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+});
+
+/* Header background on scroll */
+const hdr = document.getElementById("hdr");
+const onScroll = () => hdr.classList.toggle("solid", window.scrollY > 30);
+onScroll(); addEventListener("scroll", onScroll, {passive:true});
+
+/* Mobile menu */
+const burger = document.getElementById("burger"), nav = document.getElementById("nav");
+const setMenu = open => { nav.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); document.body.style.overflow = open ? "hidden" : ""; };
+burger.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+
+/* Scroll reveal */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("on"); io.unobserve(en.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
